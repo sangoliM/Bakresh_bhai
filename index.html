@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffbe3d">
+  <title>Gravity Goat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appRoot">
+    <canvas id="gameCanvas" aria-label="Gravity Goat game canvas"></canvas>
+
+    <!-- Soft mobile portrait hint -->
+    <div id="rotateHint" class="rotate-hint" aria-live="polite">
+      <div class="rotate-card">
+        <div class="rotate-icon">↻</div>
+        <div class="rotate-text">Rotate for best landscape view</div>
+      </div>
+    </div>
+
+    <!-- Short Skippable Intro Overlay -->
+    <div id="introOverlay" class="overlay active">
+      <div class="intro-content">
+        <div class="intro-kicker">ORIGINAL ARCADE ADVENTURE</div>
+        <h1 class="game-logo intro-logo">
+          <span class="logo-top">GRAVITY</span>
+          <span class="logo-bot">GOAT</span>
+        </h1>
+        <p class="intro-tagline">Flip gravity. Munch corn. Soar through 3 worlds.</p>
+      </div>
+      <button id="btnSkipIntro" class="skip-chip" type="button">Tap or Space to Skip ›</button>
+    </div>
+
+    <!-- Title Screen Overlay -->
+    <div id="titleOverlay" class="overlay">
+      <div class="title-top-bar">
+        <div class="stat-pills">
+          <div class="pill pill-corn" title="Total Corn">
+            <span class="pill-ico">🌽</span>
+            <span id="titleCorn">0</span>
+          </div>
+          <div class="pill pill-best" title="Best Distance">
+            <span class="pill-ico">🏆</span>
+            <span id="titleBest">0m</span>
+          </div>
+        </div>
+        <div class="top-icon-group">
+          <button id="btnReplayIntro" class="icon-btn" type="button" title="Replay Intro" aria-label="Replay Intro">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button id="btnMuteTitle" class="icon-btn" type="button" title="Mute" aria-label="Mute audio">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-center">
+        <h1 class="game-logo title-logo">
+          <span class="logo-top">GRAVITY</span>
+          <span class="logo-bot">GOAT</span>
+        </h1>
+        <div class="title-actions">
+          <button id="btnPlay" class="btn btn-play" type="button">
+            <span class="play-tri">▶</span> PLAY
+          </button>
+          <div class="secondary-btns">
+            <button id="btnSkins" class="btn btn-secondary btn-coral" type="button">SKINS</button>
+            <button id="btnMissions" class="btn btn-secondary btn-mint" type="button">MISSIONS</button>
+            <button id="btnWorlds" class="btn btn-secondary btn-sky" type="button">WORLDS</button>
+          </div>
+        </div>
+        <div class="control-tip">Tap, Click, or Press <kbd>SPACE</kbd> to flip gravity</div>
+      </div>
+    </div>
+
+    <!-- In-Game HUD Overlay -->
+    <div id="hudOverlay" class="overlay hud-layer">
+      <div class="hud-bar">
+        <div class="hud-left">
+          <div class="pill pill-dist"><span id="hudDist">0m</span></div>
+          <div class="pill pill-corn"><span class="pill-ico">🌽</span><span id="hudCorn">0</span></div>
+          <div class="pill pill-world"><span id="hudWorld">Sunny Farm</span></div>
+          <div id="hudShield" class="pill pill-shield">🛡 SHIELD</div>
+        </div>
+        <div class="hud-right">
+          <div class="pill pill-best hud-best-chip"><span>BEST </span><span id="hudBest">0m</span></div>
+          <button id="btnMuteHud" class="icon-btn" type="button" title="Mute" aria-label="Mute audio">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button id="btnPause" class="icon-btn" type="button" title="Pause" aria-label="Pause game">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- World Transition / Mission Toast -->
+      <div id="gameToast" class="game-toast" aria-live="polite">
+        <div class="toast-title">Sunny Farm</div>
+        <div class="toast-sub">Golden Meadow</div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay dim-overlay">
+      <div class="panel-card pause-card">
+        <h2 class="panel-title">PAUSED</h2>
+        <div class="pause-actions">
+          <button id="btnResume" class="btn btn-play btn-wide" type="button">RESUME</button>
+          <button id="btnPauseRestart" class="btn btn-secondary btn-gold btn-wide" type="button">RESTART</button>
+          <button id="btnMutePause" class="btn btn-secondary btn-sky btn-wide" type="button">
+            <span class="icon-sound-on">SOUND: ON</span>
+            <span class="icon-sound-off" style="display:none">SOUND: OFF</span>
+          </button>
+          <button id="btnPauseHome" class="btn btn-secondary btn-coral btn-wide" type="button">TITLE SCREEN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameoverOverlay" class="overlay dim-overlay">
+      <div class="panel-card go-card">
+        <div class="go-header">
+          <h2 class="panel-title">NICE RUN!</h2>
+          <span id="goNewBest" class="new-best-badge" style="display:none">NEW BEST!</span>
+        </div>
+        <div class="go-stats">
+          <div class="stat-box">
+            <div class="sb-label">DISTANCE</div>
+            <div id="goDist" class="sb-val">0m</div>
+          </div>
+          <div class="stat-box">
+            <div class="sb-label">BEST</div>
+            <div id="goBest" class="sb-val">0m</div>
+          </div>
+          <div class="stat-box">
+            <div class="sb-label">CORN</div>
+            <div id="goCorn" class="sb-val">+0</div>
+          </div>
+          <div class="stat-box">
+            <div class="sb-label">WORLD</div>
+            <div id="goWorld" class="sb-val sb-world">Sunny Farm</div>
+          </div>
+        </div>
+        <div id="goMissions" class="go-missions"></div>
+        <div class="go-actions">
+          <button id="btnRetry" class="btn btn-play btn-retry" type="button">↻ PLAY AGAIN</button>
+          <button id="btnGameOverSkins" class="btn btn-secondary btn-gold" type="button">SKINS</button>
+          <button id="btnGameOverHome" class="btn btn-secondary btn-sky" type="button">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skins Modal -->
+    <div id="skinsModal" class="modal-backdrop">
+      <div class="panel-card modal-card">
+        <div class="modal-head">
+          <h2 class="panel-title">GOAT SKINS</h2>
+          <div class="pill pill-corn"><span class="pill-ico">🌽</span><span id="skinsCorn">0</span></div>
+          <button class="icon-btn close-btn" type="button" data-close-modal aria-label="Close">✕</button>
+        </div>
+        <div id="skinsGrid" class="skins-grid"></div>
+      </div>
+    </div>
+
+    <!-- Missions Modal -->
+    <div id="missionsModal" class="modal-backdrop">
+      <div class="panel-card modal-card">
+        <div class="modal-head">
+          <h2 class="panel-title">MISSIONS</h2>
+          <div class="pill pill-best"><span id="missionsDoneCount">0 / 16</span></div>
+          <button class="icon-btn close-btn" type="button" data-close-modal aria-label="Close">✕</button>
+        </div>
+        <div id="missionsList" class="missions-list"></div>
+      </div>
+    </div>
+
+    <!-- Worlds Modal -->
+    <div id="worldsModal" class="modal-backdrop">
+      <div class="panel-card modal-card">
+        <div class="modal-head">
+          <h2 class="panel-title">WORLDS</h2>
+          <button class="icon-btn close-btn" type="button" data-close-modal aria-label="Close">✕</button>
+        </div>
+        <p class="modal-sub">Every run travels through all 3 worlds automatically. Unlock a world once to start right there!</p>
+        <div id="worldsGrid" class="worlds-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic script tags so game runs offline both via HTTP and direct file:// open -->
+  <script src="src/data.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/particles.js"></script>
+  <script src="src/renderer-bg.js"></script>
+  <script src="src/renderer-goat.js"></script>
+  <script src="src/obstacles.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
